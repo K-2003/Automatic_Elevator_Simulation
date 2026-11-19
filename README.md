@@ -1,4 +1,4 @@
-# Auto# SmartLift 3D — OpenGL / GLU Digital Twin Elevator Simulation
+# SmartLift 3D — OpenGL / GLU Digital Twin Elevator Simulation
 
 An interactive 3D elevator simulation and digital twin dashboard built in C++ using **OpenGL**, **GLU**, and **FreeGLUT**. The project models a 5-floor elevator shaft with real-time 3D lighting, sliding doors, interactive camera orbit controls, safety fault simulations, and live diagnostic telemetry.
 
