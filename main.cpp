@@ -1,8 +1,8 @@
-// IIUC CAMPUS AND TOWN - COMPLETE REPLACEMENT main.cpp
+// SMART ELEVATOR CONTROL SYSTEM - main.cpp
 // C++11 / OpenGL / GLUT. Windows sound uses WinMM (link -lwinmm).
 // G: full map, U: campus, T: nearby town, F: follow shuttle 1.
 // Continuous rounded loop, two stops, student return journeys, 3 independent lifts.
-// Fictional IIUC-inspired layout; all geometry and audio generated in code.
+// Fictional campus and town test environment; all geometry and audio generated in code.
 #ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
@@ -556,7 +556,7 @@ void drawBus(const Bus& b){
  box3(1.39f,.74f,0,.035f,.40f,.73f,.20f,.38f,.47f);box3(-1.39f,.75f,0,.035f,.35f,.70f,.20f,.34f,.43f);
  for(int side=-1;side<=1;side+=2){for(int i=0;i<5;i++)box3(-1.06f+i*.45f,.77f,side*.423f,.37f,.32f,.024f,.23f,.43f,.53f);box3(0,.44f,side*.425f,2.7f,.07f,.025f,.18f,.23f,.25f);wheel(-.88f,.21f,side*.43f,.22f);wheel(.85f,.21f,side*.43f,.22f);box3(1.42f,.38f,side*.28f,.04f,.13f,.16f,1,.94f,.71f);box3(-1.42f,.38f,side*.28f,.04f,.13f,.13f,.82f,.12f,.08f);}
  box3(1.05f,.51f,.43f,.28f,.65f,.032f,.29f,.34f,.34f);if(b.wait>0)box3(1.22f,.51f,.50f,.035f,.65f,.25f,.35f,.42f,.44f);
- glDisable(GL_LIGHTING);glColor3f(.10f,.15f,.17f);if(camDistance<40 || cameraMode==1)drawText3D(-.77f,.52f,.445f,"IIUC CAMPUS BUS");glEnable(GL_LIGHTING);glPopMatrix();
+ glDisable(GL_LIGHTING);glColor3f(.10f,.15f,.17f);if(camDistance<40 || cameraMode==1)drawText3D(-.77f,.52f,.445f,"CAMPUS SHUTTLE");glEnable(GL_LIGHTING);glPopMatrix();
 }
 void fieldLine(float x1,float z1,float x2,float z2){glBegin(GL_LINES);glVertex3f(x1,.095f,z1);glVertex3f(x2,.095f,z2);glEnd();}
 void fieldRect(float x1,float z1,float x2,float z2){fieldLine(x1,z1,x2,z1);fieldLine(x2,z1,x2,z2);fieldLine(x2,z2,x1,z2);fieldLine(x1,z2,x1,z1);}
@@ -640,7 +640,7 @@ void drawNearbyTown(){
  for(int i=0;i<4;i++){float x=34+i*8;box3(x+3.4f,.04f,12.4f,1.1f,.06f,18,.76f,.74f,.66f);townHome(x,5,i);townHome(x,13,i+4);townHome(x,19,i+8);}
  campusBlock(39,9,5,2.6f,1,"LOCAL MARKET");campusBlock(55,9,5,2.6f,1,"GROCERY & CAFE");
  for(int i=0;i<5;i++){float x=32+i*6.4f;drawTree(x,2.8f,.9f);if(i!=2)drawTree(x,16,0.76f);lamp(x,23.05f);}
- busShelter(44,23.6f,"TOWN - IIUC SHUTTLE");
+ busShelter(44,23.6f,"TOWN SHUTTLE STOP");
  box3(48,1.2f,2.7f,8,.75f,.16f,.12f,.30f,.25f);glDisable(GL_LIGHTING);glColor3f(1,1,1);drawText3D(45.6f,1.18f,2.8f,"NEARBY TOWN");glEnable(GL_LIGHTING);
 }
 // Irregular, smoothly shaded terrain generated from a radial height function.
@@ -733,11 +733,11 @@ void drawStaticCampus(){
  footballField(-11,17,14,8,true,false);footballField(4.5f,17,10,7,false,false);
  for(int side=-1;side<=1;side+=2){float x=side*9.8f;box3(x,.018f,6.8f,1.5f,.07f,10.8f,.73f,.71f,.62f);for(int j=0;j<3;j++){float z=3.6f+j*3.4f;shadow(x+side*1.8f,z,1.5f,.9f);drawTree(x+side*1.8f,z,1.0f+.13f*(j%2));bench(x-side*1.4f,z);lamp(x,z);}}
  for(int i=0;i<5;i++){drawTree(-26,4+i*4,1.1f);drawTree(26,4+i*4,1.1f);}
- drawNearbyTown();drawHighway(false);drawLoopRoad();busShelter(5,1.9f,"IIUC CAMPUS STOP");
+ drawNearbyTown();drawHighway(false);drawLoopRoad();busShelter(5,1.9f,"CAMPUS SHUTTLE STOP");
  // Gate spans the continuous road between town and campus, with open vehicle clearance.
  for(int side=-1;side<=1;side+=2)box3(28,1.55f,-.6f+side*2.05f,.55f,3.1f,.55f,.79f,.70f,.56f);
  box3(28,3.1f,-.6f,.55f,.5f,4.7f,.19f,.35f,.28f);
- box3(28,2.94f,1.84f,5.0f,.52f,.12f,.19f,.35f,.28f);glDisable(GL_LIGHTING);glColor3f(1,1,1);drawText3D(26.2f,2.92f,1.91f,"IIUC MAIN GATE");glEnable(GL_LIGHTING);
+ box3(28,2.94f,1.84f,5.0f,.52f,.12f,.19f,.35f,.28f);glDisable(GL_LIGHTING);glColor3f(1,1,1);drawText3D(26.2f,2.92f,1.91f,"CAMPUS MAIN GATE");glEnable(GL_LIGHTING);
 }
 // Static terrain and architecture are compiled once per graphics setting.
 // Dynamic vehicles, students, fountain, clouds and water remain live.
@@ -973,10 +973,10 @@ glColor3f(.045f,.10f,.16f);
 glBegin(GL_QUADS);glVertex2f(0,630);glVertex2f(1200,630);glVertex2f(1200,700);glVertex2f(0,700);glEnd();
 glBegin(GL_QUADS);glVertex2f(0,0);glVertex2f(1200,0);glVertex2f(1200,42);glVertex2f(0,42);glEnd();
 glColor3f(0.15f, 0.95f, 0.85f);
-drawText2D(20, 675, "IIUC GREEN CAMPUS & TOWN | SMART LIFTS & TRANSIT", GLUT_BITMAP_HELVETICA_18);
+drawText2D(20, 675, "SMART ELEVATOR CONTROL SYSTEM | 3D SIMULATION", GLUT_BITMAP_HELVETICA_18);
 char perf[100];snprintf(perf,sizeof(perf),"%s | %.0f FPS | K: GRAPHICS",qualityName(),measuredFPS);drawText2D(900,675,perf);
-int waiting=0,riding=0;for(const Person& p:people){waiting+=p.state==8;riding+=p.state==10;}
-drawText2D(20,660,"SHUTTLE: "+to_string(riding)+" riding  |  "+to_string(waiting)+" waiting  |  Arrivals: "+to_string(delivered)+"  |  Returned: "+to_string(returned)+"  |  Lift overloads: "+to_string(overloadEvents));
+int waiting=0,riding=0;for(const Person& p:people){waiting+=p.state==1;riding+=p.state==3;}
+drawText2D(20,660,"ELEVATORS: "+to_string(NUM_BUILDINGS)+"  |  Floors: "+to_string(NUM_FLOORS)+" each  |  In cabins: "+to_string(riding)+"  |  Waiting: "+to_string(waiting)+"  |  Overloads: "+to_string(overloadEvents));
 int activeIdx = (selectedBuilding >= 0) ? selectedBuilding : 0;
 SmartBuilding& b = buildings[activeIdx];
 int insideCount = 0;
@@ -1449,7 +1449,7 @@ int main(int argc, char** argv) {
 glutInit(&argc, argv);
 glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
 glutInitWindowSize(1280, 760);
-glutCreateWindow("IIUC Green Campus - Performance Edition (K: Graphics Quality)");
+glutCreateWindow("Smart Elevator Control System - 3D Simulation (K: Graphics Quality)");
 glEnable(GL_DEPTH_TEST);
 setupLighting();
 initTown();
